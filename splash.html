@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CropMate - Smart Crop Recommendation</title>
+  <link rel="icon" href="{{ url_for('static', filename='images/leaf.png') }}" type="image/png">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      color: white;
+      background: linear-gradient(135deg, #2e7d32, #81c784);
+      position: relative;
+    }
+
+    /* 🌿 Floating leaf animation background */
+    .leaf {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      background: url("{{ url_for('static', filename='images/leaf.png') }}") no-repeat center/contain;
+      opacity: 0.1;
+      animation: float 10s infinite ease-in-out;
+    }
+
+    .leaf:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+    .leaf:nth-child(2) { top: 40%; left: 70%; animation-delay: 3s; }
+    .leaf:nth-child(3) { top: 70%; left: 30%; animation-delay: 6s; }
+
+    @keyframes float {
+      0% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-30px) rotate(180deg); }
+      100% { transform: translateY(0px) rotate(360deg); }
+    }
+
+    /* 🌾 Central content */
+    .content {
+      text-align: center;
+      z-index: 10;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    /* 🌿 Circular logo centered perfectly */
+    .logo-container {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .halo {
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      border-radius: 50%;
+      animation: rotate 5s linear infinite;
+    }
+
+    .logo {
+      width: 110px;
+      height: 110px;
+      background: url("{{ url_for('static', filename='images/leaf.png') }}") no-repeat center/cover;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .tagline {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      height: 24px;
+      transition: opacity 0.5s ease;
+    }
+
+    /* 🌻 Loading circle */
+    .loader {
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-top: 3px solid white;
+      border-radius: 50%;
+      width: 35px;
+      height: 35px;
+      margin: 30px auto 0;
+      animation: spin 1.5s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* ✨ Fade out animation before redirect */
+    .fade-out {
+      animation: fadeOut 1s forwards;
+    }
+
+    @keyframes fadeOut {
+      to { opacity: 0; transform: scale(0.95); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <!-- 🌿 Floating leaves -->
+  <div class="leaf"></div>
+  <div class="leaf"></div>
+  <div class="leaf"></div>
+
+  <!-- 🌾 Splash content -->
+  <div class="content">
+    <div class="logo-container">
+      <div class="halo"></div>
+      <div class="logo"></div>
+    </div>
+    <p class="tagline" id="tagline">Smart Crop Recommendation System</p>
+    <div class="loader"></div>
+  </div>
+
+  <script>
+    // 💬 Dynamic tagline text
+    const taglines = [
+      "Growing intelligence with every seed 🌱",
+      "Farming meets innovation 🤖",
+      "Nurture the land, empower the farmer 🌾"
+    ];
+
+    let index = 0;
+    const taglineElement = document.getElementById('tagline');
+
+    setInterval(() => {
+      taglineElement.style.opacity = 0;
+      setTimeout(() => {
+        index = (index + 1) % taglines.length;
+        taglineElement.textContent = taglines[index];
+        taglineElement.style.opacity = 1;
+      }, 500);
+    }, 3000);
+
+    // ⏳ Redirect after few seconds
+    setTimeout(() => {
+      document.body.classList.add('fade-out');
+      setTimeout(() => {
+        window.location.href = "{{ url_for('home') }}";
+      }, 1000);
+    }, 6000);
+  </script>
+</body>
+</html>

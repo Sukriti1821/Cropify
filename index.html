@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cropify | Smart Crop Recommendation</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --primary: #2e7d32;
+      --secondary: #a5d6a7;
+      --light: #f1f8e9;
+      --white: #ffffff;
+      --shadow: rgba(0, 0, 0, 0.1);
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #e8f5e9, #c8e6c9, #f1f8e9);
+      background-size: 400% 400%;
+      animation: gradientMove 12s ease infinite;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+/* 🌾 Navbar Layout Update */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: rgba(46, 125, 50, 0.9);
+  color: var(--white);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+  flex-wrap: wrap;
+}
+
+/* 🌱 Search Bar in Navbar */
+.nav-search {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+/* 🌿 Enhanced Navbar Search Bar with Green Glow */
+.search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 40px;
+  padding: 6px 15px;
+  width: 300px;
+  max-width: 80%;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 6px var(--shadow);
+  border: 1.5px solid transparent;
+}
+
+.search-wrapper:hover {
+  box-shadow: 0 6px 12px rgba(46, 125, 50, 0.3);
+  border-color: var(--secondary);
+}
+
+.search-wrapper:focus-within {
+  width: 360px;
+  background: #ffffff;
+  border-color: #66bb6a;
+  box-shadow: 0 0 12px 2px rgba(102, 187, 106, 0.6); /* 🌾 green glow */
+}
+
+/* 🌾 Input styling */
+.search-wrapper input {
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 8px 10px;
+  font-size: 0.95em;
+  width: 100%;
+  color: #2e7d32;
+  transition: all 0.3s ease;
+}
+
+.search-wrapper input:focus {
+  color: #1b5e20;
+  text-shadow: 0 0 6px rgba(76, 175, 80, 0.4); /* glowing text */
+}
+.search-wrapper input::placeholder {
+  color: #66bb6a;
+  transition: 0.3s;
+}
+.search-wrapper input:focus::placeholder {
+  color: #a5d6a7;
+}
+/* 🔍 Search icon */
+.search-icon {
+  font-size: 1.1em;
+  margin-right: 8px;
+  color: #2e7d32;
+  transition: all 0.3s ease;
+}
+.search-wrapper:focus-within .search-icon {
+  color: #43a047;
+  transform: scale(1.1);
+}
+/* 🌱 Responsive layout */
+@media (max-width: 768px) {
+  .search-wrapper {
+    width: 80%;
+  }
+  .search-wrapper:focus-within {
+    width: 90%;
+  }
+}
+  .nav-search {
+    width: 100%;
+    margin: 10px 0;
+  }
+  .search-wrapper {
+    width: 80%;
+  }
+    nav .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    nav .logo img {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      box-shadow: 0 3px 6px var(--shadow);
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--secondary);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 120px 30px 80px;
+      position: relative;
+      color: var(--primary);
+    }
+
+    .hero h1 {
+      font-size: 3em;
+      animation: fadeInUp 1.2s ease;
+    }
+
+    .hero p {
+      color: #4e6b50;
+      font-size: 1.2em;
+      margin-bottom: 30px;
+      animation: fadeInUp 1.6s ease;
+    }
+
+    .hero button {
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      padding: 15px 25px;
+      border-radius: 30px;
+      font-size: 1em;
+      cursor: pointer;
+      margin: 10px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px var(--shadow);
+    }
+
+    .hero button:hover {
+      background: #43a047;
+      transform: scale(1.08);
+      box-shadow: 0 8px 16px rgba(46, 125, 50, 0.3);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    section {
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    h2 {
+      color: var(--primary);
+      font-size: 2em;
+      margin-bottom: 40px;
+    }
+
+    .features, .testimonial-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      padding: 0 50px;
+    }
+
+    .feature, .testimonial, .step {
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 20px;
+      padding: 25px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 5px 10px var(--shadow);
+      transition: transform 0.3s ease;
+    }
+
+    .feature:hover, .step:hover, .testimonial:hover {
+      transform: translateY(-8px);
+    }
+
+    .how-it-works {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .steps {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    footer {
+      text-align: center;
+      background: var(--primary);
+      color: var(--white);
+      padding: 25px;
+      font-size: 0.9em;
+    }
+
+    .clouds {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 150px;
+      background: url("{{ url_for('static', filename='images/clouds.png') }}") repeat-x;
+      background-size: contain;
+      animation: drift 60s linear infinite;
+      opacity: 0.5;
+      z-index: -1;
+    }
+
+    @keyframes drift {
+      from { background-position-x: 0; }
+      to { background-position-x: -1000px; }
+    }
+
+    .grass {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      height: 120px;
+      background: url("{{ url_for('static', filename='images/grass.png') }}") repeat-x;
+      background-size: cover;
+      animation: wave 12s linear infinite;
+    }
+
+    @keyframes wave {
+      from { background-position-x: 0; }
+      to { background-position-x: 1000px; }
+    }
+/* 👨‍🌾 Farmer Aaru Styling */
+.aaru-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: floaty 4s ease-in-out infinite;
+  margin-right: 60px;
+  cursor: pointer;
+}
+
+.aaru {
+  width: 160px;
+  height: auto;
+  transition: transform 0.3s ease;
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.aaru:hover {
+  transform: scale(1.05) rotate(-3deg);
+}
+
+.speech-bubble {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  padding: 10px 15px;
+  margin-top: 8px;
+  font-size: 0.9em;
+  color: #2e7d32;
+  box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.aaru-container:hover .speech-bubble {
+  opacity: 1;
+  transform: translateY(0);
+}
+  </style>
+</head>
+<body>
+<div class="clouds"></div>
+<nav>
+  <div class="logo">
+    <img src="{{ url_for('static', filename='images/leaf.png') }}" alt="Logo" />
+    <h2>Cropify</h2>
+  </div>
+
+  <!-- 🌿 Center Search Bar -->
+  <div class="nav-search">
+    <div class="search-wrapper">
+      <i class="search-icon">🔍</i>
+      <input
+        type="text"
+        id="cropSearch"
+        placeholder="Search crops, soil type, or climate..."
+      />
+    </div>
+  </div>
+  <!-- 🌾 Right Navigation Links -->
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/predict">Predict</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/about">About</a>
+  </div>
+</nav>
+</div>
+  <section class="hero">
+    <!-- 👨‍🌾 Farmer Aaru Character -->
+<div class="aaru-container">
+  <img src="{{ url_for('static', filename='images/farmer_aaru.png') }}" alt="Farmer Aaru" class="aaru" id="aaru">
+  <div class="speech-bubble" id="aaru-bubble">
+    🌾 Hi! I’m Aaru — your smart farming buddy!
+  </div>
+</div>
+    <h1>Empowering Smart & Sustainable Farming 🌾</h1>
+    <p>Let data guide your crop decisions — get personalized crop recommendations today.</p>
+    <button onclick="location.href='/predict'">🌱 Get Started</button>
+    <button onclick="location.href='/dashboard'">📊 Explore Dashboard</button>
+  </section>
+
+  <section class="about">
+    <h2>What is Cropify?</h2>
+    <div class="features">
+      <div class="feature">
+        <h3>🌿 Smart Crop Recommendation</h3>
+        <p>AI-powered suggestions based on soil nutrients, weather, and rainfall data.</p>
+      </div>
+      <div class="feature">
+        <h3>☀️ Weather Awareness</h3>
+        <p>Analyzes temperature, humidity, and rainfall to ensure optimal growth conditions.</p>
+      </div>
+      <div class="feature">
+        <h3>📊 Data-Driven Insights</h3>
+        <p>Visual analytics to help you understand the science behind each recommendation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="how-it-works">
+    <h2>How It Works</h2>
+    <div class="steps">
+      <div class="step">
+        <h4>1️⃣ Input Data</h4>
+        <p>Enter soil nutrients (N, P, K), temperature, humidity, pH, and rainfall.</p>
+      </div>
+      <div class="step">
+        <h4>2️⃣ Predict Crop</h4>
+        <p>Cropify’s AI model analyzes the input and predicts the most suitable crop.</p>
+      </div>
+      <div class="step">
+        <h4>3️⃣ Get Insights</h4>
+        <p>View analytics, suggestions, and crop performance metrics instantly.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <h2>What Users Say</h2>
+    <div class="testimonial-cards">
+      <div class="testimonial">
+        <p>🌾 “Cropify helped me choose the right crop for my soil — my yield increased by 25%!”</p>
+      </div>
+      <div class="testimonial">
+        <p>🌱 “The dashboard insights are amazing. I can now plan better each season.”</p>
+      </div>
+      <div class="testimonial">
+        <p>☀️ “The app is simple, smart, and effective — a must-have for every farmer!”</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Cropify — Created with ❤️ for Sustainable Agriculture
+  </footer>
+</body>
+</html>

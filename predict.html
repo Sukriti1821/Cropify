@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cropify | Predict Your Crop</title>
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to top, #a8e6cf, #dcedc1);
+            position: relative;
+            color: #333;
+        }
+
+        /* Animated Sky */
+        .sky {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, #ffb347, #87ceeb);
+            z-index: -3;
+            animation: skyShift 20s infinite alternate ease-in-out;
+        }
+
+        @keyframes skyShift {
+            0% { background: linear-gradient(to top, #ffb347, #87ceeb); } /* sunrise */
+            50% { background: linear-gradient(to top, #87ceeb, #f1f8e9); } /* day */
+            100% { background: linear-gradient(to top, #2c3e50, #34495e); } /* sunset */
+        }
+
+        /* Sun */
+        .sun {
+            position: absolute;
+            bottom: 20%;
+            left: 10%;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, #fff176, #fdd835);
+            border-radius: 50%;
+            animation: moveSun 20s infinite alternate ease-in-out;
+            z-index: -2;
+        }
+
+        @keyframes moveSun {
+            0% { bottom: 10%; left: 5%; }
+            50% { bottom: 70%; left: 45%; }
+            100% { bottom: 10%; left: 85%; }
+        }
+
+        /* Grassland */
+        .grassland {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(to top, #2e7d32, #66bb6a);
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .grass {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://cdn.pixabay.com/photo/2016/10/19/19/42/grass-1757545_960_720.png');
+            background-size: cover;
+            animation: swayGrass 5s infinite ease-in-out;
+        }
+
+        @keyframes swayGrass {
+            0%, 100% { transform: skewX(0deg); }
+            50% { transform: skewX(3deg); }
+        }
+        /* Main Content */
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 380px;
+        }
+
+        h1 {
+            color: #2e7d32;
+            margin-bottom: 20px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            outline: none;
+            text-align: center;
+        }
+
+        button {
+            background-color: #43a047;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #388e3c;
+        }
+
+        .result {
+            margin-top: 15px;
+            font-size: 18px;
+            color: #1b5e20;
+        }
+
+        footer {
+            position: absolute;
+            bottom: 10px;
+            font-size: 14px;
+            color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+    <div class="sky"></div>
+    <div class="sun"></div>
+    <div class="grassland"><div class="grass"></div></div>
+    <div class="container">
+        <h1>🌱 Predict the Best Crop</h1>
+        <form action="/predict" method="POST">
+            <input type="number" name="Nitrogen" placeholder="Nitrogen (N)" required>
+            <input type="number" name="Phosphorus" placeholder="Phosphorus (P)" required>
+            <input type="number" name="Potassium" placeholder="Potassium (K)" required>
+            <input type="number" name="Temperature" placeholder="Temperature (°C)" required>
+            <input type="number" name="Humidity" placeholder="Humidity (%)" required>
+            <input type="number" name="pH" placeholder="pH Level" required>
+            <input type="number" name="Rainfall" placeholder="Rainfall (mm)" required>
+            <button type="submit">🌾 Predict Crop</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+            🌿 <strong>Recommended Crop:</strong> {{ prediction }} <br>
+            💧 <strong>Confidence:</strong> {{ confidence }}%
+        </div>
+        {% endif %}
+    </div>
+
+    <footer>🌾 Cropify | Smarter Farming Starts Here © 2025</footer>
+</body>
+</html>

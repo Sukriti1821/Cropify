@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Cropify</title>
+
+  <!-- Link to your main stylesheet -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom right, #f0fff4, #e0ffe0);
+      color: #333;
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #2e7d32;
+      padding: 10px 40px;
+      color: white;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-left .logo {
+      width: 40px;
+      height: 40px;
+      margin-right: 10px;
+      border-radius: 50%;
+      background-color: white;
+      padding: 3px;
+    }
+
+    .nav-left h1 {
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      margin-left: 20px;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links .active {
+      color: #c8f7c5;
+    }
+
+    /* About Section */
+    .about-container {
+      max-width: 900px;
+      margin: 60px auto;
+      background: #ffffff;
+      padding: 30px 40px;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    .about-container h2 {
+      color: #2e7d32;
+      font-size: 2rem;
+      margin-bottom: 15px;
+    }
+
+    .about-container p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: #444;
+    }
+
+    .about-image {
+      margin-top: 25px;
+      width: 280px;
+      border-radius: 12px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+      100% { transform: translateY(0px); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      .about-container {
+        padding: 20px;
+      }
+      nav {
+        flex-direction: column;
+        text-align: center;
+      }
+      .nav-links {
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="nav-left">
+      <img src="{{ url_for('static', filename='images/leaf.png') }}" alt="Logo" class="logo">
+      <h1>Cropify</h1>
+    </div>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/about" class="active">About</a>
+    </div>
+  </nav>
+
+  <!-- About Section -->
+  <div class="about-container">
+    <h2>🌿 About Cropify</h2>
+    <p>
+      <b>Cropify</b> is an intelligent crop recommendation system built to assist farmers in making smart and sustainable choices.  
+      By analyzing key soil and environmental parameters like <b>Nitrogen</b>, <b>Phosphorus</b>, <b>Potassium</b>, <b>Temperature</b>,
+      <b>Humidity</b>, <b>pH</b>, and <b>Rainfall</b>, Cropify predicts the most suitable crop for a particular region.
+    </p>
+
+    <img src="{{ url_for('static', filename='images/pot.png') }}" alt="Aaru the Farmer" class="about-image">
+    <footer>
+      <p>Made with ❤️ by Team Cropify | © 2025</p>
+    </footer>
+  </div>
+
+</body>
+</html>

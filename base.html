@@ -1,0 +1,24 @@
+<body>
+  <nav>
+    <div class="nav-left">
+      <img src="{{ url_for('static', filename='images/leaf.png') }}" alt="Logo" class="logo">
+      <h1>Crop Recommender</h1>
+    </div>
+
+    <div class="nav-links">
+      <a href="/">🏠 Home</a>
+      <a href="/analytics">📊 Analytics</a>
+      <a href="/predict">🌾 Predict Crop</a>
+    </div>
+
+    <div class="mode-toggle">
+      <label class="switch">
+        <input type="checkbox" id="mode-toggle">
+        <span class="slider"></span>
+      </label>
+      <span>🌙</span>
+    </div>
+  </nav>
+
+  {% block content %}{% endblock %}
+</body>

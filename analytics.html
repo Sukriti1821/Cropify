@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Analytics</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background-color: #0b0c10;
+            color: #c5c6c7;
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            margin-top: 60px;
+        }
+        .logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #66fcf1;
+        }
+        canvas {
+            background-color: #1f2833;
+            border-radius: 15px;
+            padding: 10px;
+            margin: 25px auto;
+            box-shadow: 0 0 10px rgba(102, 252, 241, 0.3);
+            width: 80%;
+            max-width: 650px;
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out;
+        }
+        canvas.active {
+            opacity: 1;
+        }
+        .btn {
+            background: transparent;
+            color: #45a29e;
+            border: 2px solid #45a29e;
+            border-radius: 8px;
+            padding: 10px 20px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .btn:hover {
+            background-color: #45a29e;
+            color: #0b0c10;
+        }
+        .tab-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        .tab-button {
+            background-color: transparent;
+            border: 2px solid #45a29e;
+            color: #45a29e;
+            border-radius: 8px;
+            padding: 8px 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .tab-button.active,
+        .tab-button:hover {
+            background-color: #45a29e;
+            color: #0b0c10;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="{{ url_for('static', filename='images/leaf.png') }}" alt="Logo" class="logo">
+        <h1>Crop Analytics Dashboard</h1>
+
+        <!-- Tabs -->
+        <div class="tab-buttons">
+            <button class="tab-button active" onclick="showChart('cropChart', event)">Crop Distribution</button>
+            <button class="tab-button" onclick="showChart('rainfallChart', event)">Rainfall</button>
+            <button class="tab-button" onclick="showChart('tempHumidityChart', event)">Temp & Humidity</button>
+        </div>
+
+        <!-- Charts -->
+        <canvas id="cropChart" class="active"></canvas>
+        <canvas id="rainfallChart"></canvas>
+        <canvas id="tempHumidityChart"></canvas>
+
+        <a href="{{ url_for('home') }}" class="btn">⬅ Back to Home</a>
+    </div>
+
+    <script>
+        const cropLabels = {{ crop_labels | tojson }};
+        const cropCounts = {{ crop_counts | tojson }};
+        const rainfallLabels = {{ rainfall_labels | tojson }};
+        const rainfallData = {{ rainfall_data | tojson }};
+        const tempHumidityLabels = {{ temp_humidity_labels | tojson }};
+        const avgTemp = {{ avg_temp | tojson }};
+        const avgHumidity = {{ avg_humidity | tojson }};
+
+        // Chart 1: Crop Count
+        const cropChart = new Chart(document.getElementById('cropChart'), {
+            type: 'bar',
+            data: {
+                labels: cropLabels,
+                datasets: [{
+                    label: 'Records per Crop',
+                    data: cropCounts,
+                    backgroundColor: 'rgba(102, 252, 241, 0.5)',
+                    borderColor: '#66fcf1',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                plugins: { title: { display: true, text: 'Crop Distribution', color: '#66fcf1', font: { size: 18 } } },
+                scales: { x: { ticks: { color: '#c5c6c7' } }, y: { ticks: { color: '#c5c6c7' } } }
+            }
+        });
+
+        // Chart 2: Rainfall
+        const rainfallChart = new Chart(document.getElementById('rainfallChart'), {
+            type: 'line',
+            data: {
+                labels: rainfallLabels,
+                datasets: [{
+                    label: 'Average Rainfall (mm)',
+                    data: rainfallData,
+                    fill: true,
+                    borderColor: '#45a29e',
+                    backgroundColor: 'rgba(69, 162, 158, 0.3)',
+                    tension: 0.3
+                }]
+            },
+            options: {
+                plugins: { title: { display: true, text: 'Top 6 Crops by Average Rainfall', color: '#66fcf1', font: { size: 18 } } },
+                scales: { x: { ticks: { color: '#c5c6c7' } }, y: { ticks: { color: '#c5c6c7' } } }
+            }
+        });
+
+        // Chart 3: Temp & Humidity
+        const tempHumidityChart = new Chart(document.getElementById('tempHumidityChart'), {
+            type: 'line',
+            data: {
+                labels: tempHumidityLabels,
+                datasets: [
+                    { label: 'Avg Temperature (°C)', data: avgTemp, borderColor: '#ff6b6b', backgroundColor: 'rgba(255,107,107,0.3)', yAxisID: 'y', tension: 0.3 },
+                    { label: 'Avg Humidity (%)', data: avgHumidity, borderColor: '#1e90ff', backgroundColor: 'rgba(30,144,255,0.3)', yAxisID: 'y1', tension: 0.3 }
+                ]
+            },
+            options: {
+                plugins: { title: { display: true, text: 'Top 6 Crops by Temperature & Humidity', color: '#66fcf1', font: { size: 18 } } },
+                scales: {
+                    y: { type: 'linear', position: 'left', ticks: { color: '#ff6b6b' } },
+                    y1: { type: 'linear', position: 'right', grid: { drawOnChartArea: false }, ticks: { color: '#1e90ff' } },
+                    x: { ticks: { color: '#c5c6c7' } }
+                }
+            }
+        });
+
+        // ✨ Smooth Chart Switching
+        function showChart(chartId, event) {
+            const charts = ['cropChart', 'rainfallChart', 'tempHumidityChart'];
+            const buttons = document.querySelectorAll('.tab-button');
+
+            // Handle buttons
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Fade animation
+            charts.forEach(id => {
+                const chart = document.getElementById(id);
+                if (id === chartId) {
+                    chart.classList.add('active');
+                    setTimeout(() => chart.style.display = 'block', 50);
+                } else {
+                    chart.classList.remove('active');
+                    setTimeout(() => chart.style.display = 'none', 600); // matches transition time
+                }
+            });
+        }
+    </script>
+</body>
+</html>

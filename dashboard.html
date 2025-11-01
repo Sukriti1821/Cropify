@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cropify Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(to bottom, #c6f6d5, #f0fff4);
+            overflow-x: hidden;
+            background-image: url("{{ url_for('static', filename='images/background.png') }}");
+            background-size: cover;
+            background-attachment: fixed;
+            animation: bgMove 20s linear infinite alternate;
+        }
+
+        @keyframes bgMove {
+            from { background-position: 0 0; }
+            to { background-position: 100% 100%; }
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(34, 139, 34, 0.9);
+            padding: 15px 40px;
+            color: white;
+        }
+
+        nav .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        nav img {
+            width: 45px;
+            margin-right: 10px;
+        }
+
+        .dashboard-container {
+            padding: 40px;
+            text-align: center;
+            color: #2f855a;
+        }
+
+        .dashboard-container h1 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            animation: fadeIn 2s ease;
+        }
+
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        canvas {
+            width: 100%;
+            max-width: 500px;
+            margin: 30px auto;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            margin-top: 50px;
+            text-align: center;
+            color: #4a5568;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <img src="{{ url_for('static', filename='images/leaf.png') }}" alt="Cropify Logo">
+            <h2>Cropify Dashboard</h2>
+        </div>
+        <div>
+            <a href="{{ url_for('home') }}" style="color:white; text-decoration:none; margin-right:15px;">Home</a>
+            <a href="{{ url_for('analytics') }}" style="color:white; text-decoration:none;">Analytics</a>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <h1>Welcome to Cropify Dashboard 🌾</h1>
+        <p>Monitor and visualize your agricultural insights in one place.</p>
+
+        <div class="stats-cards">
+            <div class="card">
+                <h3>🌱 Total Crops Trained</h3>
+                <h2>22</h2>
+                <p>Based on dataset categories</p>
+            </div>
+            <div class="card">
+                <h3>💧 Average Rainfall</h3>
+                <h2>98.3 mm</h2>
+                <p>Across all crop zones</p>
+            </div>
+            <div class="card">
+                <h3>☀️ Average Temperature</h3>
+                <h2>27°C</h2>
+                <p>Ideal growing condition</p>
+            </div>
+            <div class="card">
+                <h3>👨‍🌾 Active Users</h3>
+                <h2>1,024</h2>
+                <p>Farmers using Cropify</p>
+            </div>
+        </div>
+
+        <canvas id="cropChart"></canvas>
+    </div>
+
+    <footer>
+        <p>🌿 Cropify | Empowering Smart Farming | © 2025</p>
+    </footer>
+
+    <script>
+        const ctx = document.getElementById('cropChart');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Rice', 'Wheat', 'Maize', 'Mango', 'Banana', 'Cotton'],
+                datasets: [{
+                    label: 'Average Yield (tons/hectare)',
+                    data: [6.2, 5.5, 4.8, 10.1, 12.3, 3.9],
+                    backgroundColor: [
+                        '#48bb78', '#68d391', '#9ae6b4', '#c6f6d5', '#81e6d9', '#38b2ac'
+                    ],
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    title: {
+                        display: true,
+                        text: 'Crop Yield Comparison',
+                        font: { size: 18 }
+                    }
+                },
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

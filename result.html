@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cropify Result 🌾</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(to top, #b3e5fc, #fffde7);
+    animation: skyShift 15s ease-in-out infinite alternate;
+  }
+
+  /* ☀️ Sun */
+  .sun {
+    position: absolute;
+    top: 100px;
+    left: -120px;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, #fff176 40%, #fbc02d 100%);
+    border-radius: 50%;
+    animation: sunMove 25s linear infinite alternate;
+    box-shadow: 0 0 60px 10px #ffeb3b;
+  }
+
+  /* 🌾 Grassland */
+  .grassland {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 230px;
+    background: linear-gradient(to top, #2e7d32 10%, #66bb6a 70%);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+  }
+
+  .blade {
+    width: 5px;
+    height: var(--height, 100px);
+    background: linear-gradient(to top, #1b5e20, var(--color, #81c784));
+    border-radius: 10px;
+    margin: 0 2px;
+    animation: waveBreeze 4s ease-in-out infinite;
+    transform-origin: bottom center;
+  }
+
+  /* 🦋 Butterflies */
+  .butterfly {
+    position: absolute;
+    width: var(--size, 35px);
+    height: var(--size, 35px);
+    top: var(--startY, 60%);
+    left: -50px;
+    animation: flutter var(--duration, 15s) linear infinite;
+  }
+
+  .wing {
+    position: absolute;
+    width: 15px;
+    height: 20px;
+    background: radial-gradient(circle at 60% 60%, var(--color1, #ff8a80), var(--color2, #e91e63));
+    border-radius: 50% 50% 0 50%;
+    transform-origin: right center;
+    animation: flap 0.4s ease-in-out infinite alternate;
+  }
+
+  .wing.right {
+    left: 15px;
+    transform-origin: left center;
+    background: radial-gradient(circle at 40% 60%, var(--color3, #f48fb1), var(--color4, #ad1457));
+  }
+
+  /* ✨ Text */
+  .result-text {
+    opacity: 0;
+    font-size: 1.8rem;
+    color: #2e7d32;
+    margin-bottom: 50px;
+    text-shadow: 1px 1px 4px #a5d6a7;
+    animation: fadeIn 2s ease 3s forwards;
+    z-index: 10;
+  }
+
+  /* Keyframes */
+  @keyframes skyShift {
+    0% { background: linear-gradient(to top, #b3e5fc, #fffde7); }
+    50% { background: linear-gradient(to top, #81d4fa, #fff59d); }
+    100% { background: linear-gradient(to top, #ffcc80, #ffe0b2); }
+  }
+
+  @keyframes sunMove {
+    0% { left: -120px; top: 100px; }
+    100% { left: calc(100% - 120px); top: 60px; }
+  }
+
+  /* 🌬️ Grass waving like a breeze */
+  @keyframes waveBreeze {
+    0% { transform: rotate(0deg) scaleY(1); }
+    25% { transform: rotate(-4deg) scaleY(1.03); }
+    50% { transform: rotate(2deg) scaleY(1.02); }
+    75% { transform: rotate(-3deg) scaleY(1.04); }
+    100% { transform: rotate(0deg) scaleY(1); }
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  @keyframes flap {
+    0% { transform: rotateY(0deg); }
+    100% { transform: rotateY(60deg); }
+  }
+
+  @keyframes flutter {
+    0% { left: -60px; transform: translateY(0px) translateX(0px); }
+    25% { transform: translateY(-40px) translateX(10px); }
+    50% { transform: translateY(20px) translateX(-10px); }
+    75% { transform: translateY(-30px) translateX(15px); }
+    100% { left: 110%; transform: translateY(10px) translateX(0px); }
+  }
+</style>
+</head>
+<body>
+  <div class="sun"></div>
+
+  <!-- 🌾 Dynamic Grass -->
+  <div class="grassland" id="grass"></div>
+
+  <!-- 🦋 Butterflies -->
+  <div id="butterflies"></div>
+
+  <div class="result-text">🌱 Recommended Crop: <b>{{ crop_name }}</b></div>
+
+  <!-- 🎵 Ambient Sound -->
+  <audio id="natureSound" loop>
+    <source src="{{ url_for('static', filename='sounds/nature.mp3') }}" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    // 🌾 Generate waving grass with breeze ripple
+    const grassland = document.getElementById("grass");
+    for (let i = 0; i < 160; i++) {
+      const blade = document.createElement("div");
+      blade.className = "blade";
+      blade.style.setProperty("--height", `${80 + Math.random() * 80}px`);
+      blade.style.setProperty("--color", `hsl(${110 + Math.random() * 20}, 60%, ${35 + Math.random() * 25}%)`);
+      blade.style.animationDelay = `${i * 0.05}s`; // delay to create wave motion
+      grassland.appendChild(blade);
+    }
+
+    // 🦋 Generate butterflies with random properties
+    const butterflyContainer = document.getElementById("butterflies");
+    const colors = [
+      ["#ff8a80", "#e91e63", "#f48fb1", "#ad1457"],
+      ["#ffcc80", "#ffb300", "#ffe082", "#f57c00"],
+      ["#80d8ff", "#0277bd", "#4fc3f7", "#01579b"],
+      ["#b388ff", "#7e57c2", "#ce93d8", "#4a148c"]
+    ];
+
+    for (let i = 0; i < 5; i++) {
+      const b = document.createElement("div");
+      b.className = "butterfly";
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      const duration = 12 + Math.random() * 10;
+      const startY = 40 + Math.random() * 40;
+      const size = 25 + Math.random() * 20;
+
+      b.style.setProperty("--color1", color[0]);
+      b.style.setProperty("--color2", color[1]);
+      b.style.setProperty("--color3", color[2]);
+      b.style.setProperty("--color4", color[3]);
+      b.style.setProperty("--duration", `${duration}s`);
+      b.style.setProperty("--startY", `${startY}%`);
+      b.style.setProperty("--size", `${size}px`);
+      b.style.animationDelay = `${Math.random() * 5}s`;
+
+      const leftWing = document.createElement("div");
+      leftWing.className = "wing left";
+      const rightWing = document.createElement("div");
+      rightWing.className = "wing right";
+
+      b.appendChild(leftWing);
+      b.appendChild(rightWing);
+      butterflyContainer.appendChild(b);
+    }
+
+    // 🎵 Ambient sound fade-in on click
+    const audio = document.getElementById("natureSound");
+    window.addEventListener("click", () => {
+      audio.volume = 0;
+      audio.play();
+      let volume = 0;
+      const fade = setInterval(() => {
+        if (volume < 0.3) {
+          volume += 0.01;
+          audio.volume = volume;
+        } else {
+          clearInterval(fade);
+        }
+      }, 200);
+    });
+  </script>
+</body>
+</html>
